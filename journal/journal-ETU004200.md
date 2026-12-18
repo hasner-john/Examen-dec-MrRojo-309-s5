@@ -20,6 +20,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 11h28 | Préparation | Mise à la racine du projet fourni et création des journaux par ETU | `5396429` | Installation Composer terminée ; organisation des chemins vérifiée | Le modèle du professeur est conservé et les exemples restent dans `sujet/exemples-journaux`. |
 | 2 | 18/12 11h37 | 1 | Contrôle des dates (R1) | `19f557f` | 10→13 février 2027 accepté ; 30 février, date passée et départ égal refusés | Le test CLI passe sur quatre cas. |
 | 3 | 18/12 11h40 | 1 | Capacité, adulte et durée maximale (R3, R4) | `a002059` | Ylang 2/1 refusé ; Vanille 2/4 accepté ; 30 nuits accepté et 31 refusé | Six cas ciblés passent. |
+| 4 | 18/12 11h46 | 2 | Coefficients de saison (R5) | à noter après commit | 12 dates frontières, du 5 janvier au 15 décembre | Les limites incluses sont testées séparément. |
 
 ## Relectures croisées
 
@@ -27,7 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | `c345473`, `839778e` | Relecture de la disponibilité et de la route : les départs et arrivées le même jour restent compatibles. | Aucun changement demandé. |
 | 2 | | | |
 | 3 | | | |
 
@@ -35,6 +36,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | `ed31adc` |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
