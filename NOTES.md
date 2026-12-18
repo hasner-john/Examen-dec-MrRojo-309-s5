@@ -28,6 +28,7 @@
 | 3 | R3/R4 | Vanille, 2 adultes et 5 enfants | Refus, 5 places calculées pour une capacité de 4 | `tests/r3-r4.php` |
 | 4 | R2 | Ylang 10→14 janvier, puis arrivée le 14 | Acceptée : les nuits ne se chevauchent pas | `tests/r2.php` et POST HTTP |
 | 5 | R1 | 30 février avec 0 adulte | Seule l’erreur de date s’affiche | `tests/niveau1.php` et POST HTTP |
+| 6 | R7 | Séjour du 14 au 16 juillet | Refus : 2 nuits, minimum 3 car la nuit du 15 est haute saison | `tests/r7.php` |
 
 ## Table de décision de l'annulation
 

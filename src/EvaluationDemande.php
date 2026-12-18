@@ -28,13 +28,22 @@ final class EvaluationDemande
             return self::resultat($erreurs);
         }
 
+        $nuits = Dates::ecartJours((string) $demande['arrivee'], (string) $demande['depart']);
+        $minimum = Tarification::nuitsMinimum((string) $demande['arrivee'], (string) $demande['depart']);
+        if ($nuits < $minimum) {
+            $erreurs[] = "Ce séjour nécessite au moins $minimum nuits.";
+        }
+
         if (!Disponibilite::estLibre(
             $db,
             (int) $demande['id_bungalow'],
             (string) $demande['arrivee'],
             (string) $demande['depart']
         )) {
-            return self::resultat(['Ce bungalow est déjà occupé pour une partie de ces dates.']);
+            $erreurs[] = 'Ce bungalow est déjà occupé pour une partie de ces dates.';
+        }
+        if ($erreurs !== []) {
+            return self::resultat($erreurs);
         }
 
         return [

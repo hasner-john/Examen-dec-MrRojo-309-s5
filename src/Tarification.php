@@ -38,4 +38,27 @@ final class Tarification
 
         return intdiv($numerateur + 5000, 10000);
     }
+
+    /** R7 : minimum sur tout le séjour, et non uniquement sur la nuit d'arrivée. */
+    public static function nuitsMinimum(string $arrivee, string $depart): int
+    {
+        $nuits = Dates::nuits($arrivee, $depart);
+        $noelOuNouvelAn = false;
+        $hauteSaison = false;
+
+        foreach ($nuits as $nuit) {
+            $moisJour = substr($nuit, 5, 5);
+            if (($moisJour >= '12-24' && $moisJour <= '12-31') || $moisJour === '01-01') {
+                $noelOuNouvelAn = true;
+            }
+            if (self::coefficientSaison($nuit) === 150) {
+                $hauteSaison = true;
+            }
+        }
+
+        if ($noelOuNouvelAn) {
+            return 5;
+        }
+        return $hauteSaison ? 3 : 1;
+    }
 }
