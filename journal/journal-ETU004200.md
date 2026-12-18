@@ -23,6 +23,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 11h46 | 2 | Coefficients de saison (R5) | `9861953` | 12 dates frontières, du 5 janvier au 15 décembre | Les limites incluses sont testées séparément. |
 
 | 5 | 18/12 11h49 | 2 | Durée minimale selon toutes les nuits (R7) | `770b7d1` | Noël, Nouvel An, première et dernière nuits de haute saison | Neuf périodes vérifiées ; le jour de départ est exclu. |
+| 6 | 18/12 12h38 | 3 | Relecture croisée de l’annulation et de la réservation sûre (R13–R15) | `f99aff1` | Seuils selon la saison d’arrivée, mise à jour logique, verrou `BEGIN IMMEDIATE` et refus d’une seconde réservation | Relecture faite par Rindra selon confirmation du binôme ; aucun changement de code signalé. |
 
 ## Relectures croisées
 
@@ -32,7 +33,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|
 | 1 | `c345473`, `839778e` | Relecture de R9/R10 : seuls les séjours confirmés terminés comptent ; une seule remise est retenue et la durée gagne à égalité. | Aucun changement demandé. |
 | 2 | `e3332fd`, `53b5607`, `b84e852`, `fa959e1`, `69c0a20`, `4c37af0` | Relecture R8–R12 et du devis complet : une remise retenue, taxe sur 7 nuits, acompte au seuil exact, résultats A–H conformes. | Les tests de tarification et les huit exemples repassent sans correction nécessaire. |
-| 3 | | | |
+| 3 | `f99aff1` | Vérification de l’annulation et de la réservation transactionnelle (R13–R15), y compris le refus de concurrence. | Aucun changement demandé. |
 
 ## Étiquettes de fin de niveau posées par moi
 
