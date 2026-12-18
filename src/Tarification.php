@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Bungalows;
 
 use InvalidArgumentException;
+use PDO;
 
 /** Règles de prix par nuit. Les montants restent des entiers en ariary. */
 final class Tarification
@@ -69,5 +70,37 @@ final class Tarification
             return 15;
         }
         return $nombreNuits >= 7 ? 10 : 0;
+    }
+
+    /** R9 : remise de fidélité, sans effet sur un séjour qui touche la haute saison. */
+    public static function remiseFidelite(
+        PDO $db,
+        string $email,
+        string $arrivee,
+        string $depart,
+        string $jour
+    ): int {
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            if (self::coefficientSaison($nuit) === 150) {
+                return 0;
+            }
+        }
+
+        $requete = $db->prepare(
+            "SELECT COUNT(*) FROM reservation
+             WHERE lower(trim(email)) = :email
+               AND statut = 'CONFIRMEE'
+               AND depart <= :jour"
+        );
+        $requete->execute([
+            ':email' => strtolower(trim($email)),
+            ':jour' => $jour,
+        ]);
+        $sejoursTermines = (int) $requete->fetchColumn();
+
+        if ($sejoursTermines >= 5) {
+            return 8;
+        }
+        return $sejoursTermines >= 2 ? 5 : 0;
     }
 }

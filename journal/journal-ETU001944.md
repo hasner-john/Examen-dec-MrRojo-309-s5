@@ -22,6 +22,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12 11h47 | 1 | Route `POST /devis` et refus du niveau 1 | `839778e` | Jeux de capacité, chevauchement, fermeture, date invalide et bungalow absent | Huit scénarios passent avec une base SQLite en mémoire. |
 | 4 | 18/12 11h47 | 2 | Calcul du prix avec saison, week-end et arrondi (R6) | `d7b9847` | Vanille jeudi/vendredi ; nuit haute saison ; demi-ariary arrondi | Six montants passent en arithmétique entière. |
 
+| 5 | 18/12 11h51 | 2 | Remise de longue durée (R8) | `e3332fd` | Seuils de 7 et 14 nuits | Six durées vérifiées. |
+| 6 | 18/12 11h55 | 2 | Remise fidélité et séjours terminés (R9) | à noter après commit | Rakoto 5 %, Faly 8 %, inconnu 0 %, haute saison 0 % | Six situations vérifiées sur SQLite en mémoire. |
+
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
