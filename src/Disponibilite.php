@@ -9,8 +9,8 @@ use PDO;
 final class Disponibilite
 {
     /**
-     * R2 : deux périodes se chevauchent si chacune commence avant la fin de l'autre.
-     * Une réservation peut être ignorée, notamment lors d'une modification.
+     * R2 : deux périodes se chevauchent si chacune commence avant la fin de l'autre,
+     * Une réservation peut être ignorée, notamment lors d'une modification,
      */
     public static function estLibre(
         PDO $db,
