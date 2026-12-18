@@ -1,7 +1,7 @@
 # Notes du binôme
 
 **Binôme :** Randirambololona Rindra Mananjara (A) et Andrianony Hasinera John (B)
-**Groupe / classe :** À renseigner
+**Groupe / classe :** Groupe B, S5 Info P18
 
 ## Répartition du travail
 
