@@ -65,7 +65,16 @@ foreach ($casFrontiereArrivee as [$arrivee, $jour, $pct]) {
     }
 }
 $db = baseAvecReservationRakoto();
-Annulation::annuler($db, 3, '2027-01-03');
+$premiereAnnulation = Annulation::annuler($db, 3, '2027-01-03');
+if ($premiereAnnulation['erreurs'] !== []) {
+    fwrite(STDERR, "La première annulation du séjour de Rakoto aurait dû passer.\n");
+    exit(1);
+}
+$deuxiemeAnnulation = Annulation::annuler($db, 3, '2027-01-03');
+if ($deuxiemeAnnulation['erreurs'] === []) {
+    fwrite(STDERR, "Une réservation déjà annulée aurait dû être refusée.\n");
+    exit(1);
+}
 if (!Disponibilite::estLibre($db, 1, '2027-01-10', '2027-01-14')) {
     fwrite(STDERR, "La réservation annulée bloque encore le bungalow.\n");
     exit(1);
@@ -77,4 +86,4 @@ foreach ([[9999, '2026-12-27'], [3, '2027-01-14'], [3, '2027-01-15']] as [$id, $
         exit(1);
     }
 }
-echo "R13/R14 : 12 paliers, 4 refus et la disponibilité après annulation vérifiés.\n";
+echo "R13/R14 : 12 paliers, 4 refus dont le doublon d'annulation, et disponibilité vérifiés.\n";
