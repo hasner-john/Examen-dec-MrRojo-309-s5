@@ -61,4 +61,13 @@ final class Tarification
         }
         return $hauteSaison ? 3 : 1;
     }
+
+    /** R8 : pourcentage de remise selon la durée, avant comparaison avec la fidélité. */
+    public static function remiseLongueDuree(int $nombreNuits): int
+    {
+        if ($nombreNuits >= 14) {
+            return 15;
+        }
+        return $nombreNuits >= 7 ? 10 : 0;
+    }
 }
