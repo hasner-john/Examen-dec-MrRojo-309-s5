@@ -26,7 +26,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12 12h38 | 3 | Relecture croisée de l’annulation et de la réservation sûre (R13–R15) | `f99aff1` | Seuils selon la saison d’arrivée, mise à jour logique, verrou `BEGIN IMMEDIATE` et refus d’une seconde réservation | Relecture faite par Rindra selon confirmation du binôme ; aucun changement de code signalé. |
 | 7 | 18/12 12h50 | 3 | Ajouter le refus d’une seconde annulation aux essais R13/R14 | `d91a32b` | Annulation de Rakoto deux fois de suite | La seconde tentative est refusée et la réservation annulée ne bloque plus les dates. |
 | 8 | 18/12 12h55 | 3 | Vérifier qu’un bungalow libéré après annulation peut être réservé à nouveau | `72019d4` | Annuler Rakoto, puis soumettre les mêmes dates à un nouveau client | Le service accepte la nouvelle réservation après l’annulation. |
-| 9 | 18/12 13h05 | Bonus | Rechercher la prochaine période libre sur un horizon d’un an | hash à ajouter au prochain commit | Ylang, deux nuits à partir du 10 janvier 2027 | La recherche trouve le 16 janvier, après le départ de Rasoa. |
+| 9 | 18/12 13h05 | Bonus | Rechercher la prochaine période libre sur un horizon d’un an | `bbfc992` | Ylang, deux nuits à partir du 10 janvier 2027 | La recherche trouve le 16 janvier, après le départ de Rasoa. |
 
 ## Relectures croisées
 

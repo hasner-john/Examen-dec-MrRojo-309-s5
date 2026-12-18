@@ -30,6 +30,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 11 | 18/12 12h24 | 3 | Règles et essais d’annulation (R13/R14) | `f99aff1` | `php tests/r13-r14.php` | Travail préparé avec l’aide d’un assistant IA et intégré dans le commit groupé `f99aff1`, sous mon compte. |
 | 12 | 18/12 12h24 | 3 | Enregistrement sûr d’une réservation (R15) | `f99aff1` | `php tests/reservation.php` | Le contrôle, le devis et l’insertion sont faits dans la transaction ; le même commit contient aussi les routes et la démonstration de concurrence. |
 | 13 | 18/12 12h24 | 3 | Routes de réservation et d’annulation, démonstration à deux connexions | `f99aff1` | `php concurrence.php`; tests de devis A–H | Le travail a été committé ensemble, pas dans trois commits séparés. Les tests du dépôt ont été relancés le 18/12 à 12h38. |
+| 14 | 18/12 13h01 | Bonus | Ajouter un déclencheur SQLite contre les chevauchements | hash à ajouter au prochain commit | Deux insertions directes avec une nuit commune ; arrivée le jour du départ | L’insertion conflictuelle est bloquée avec `CHEVAUCHEMENT`, les périodes adjacentes passent. |
 
 ## Relectures croisées
 
