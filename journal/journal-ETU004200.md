@@ -19,7 +19,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 1 | 18/12 11h28 | Préparation | Mise à la racine du projet fourni et création des journaux par ETU | `5396429` | Installation Composer terminée ; organisation des chemins vérifiée | Le modèle du professeur est conservé et les exemples restent dans `sujet/exemples-journaux`. |
 | 2 | 18/12 11h37 | 1 | Contrôle des dates (R1) | `19f557f` | 10→13 février 2027 accepté ; 30 février, date passée et départ égal refusés | Le test CLI passe sur quatre cas. |
-| 3 | | | | | | |
+| 3 | 18/12 11h40 | 1 | Capacité, adulte et durée maximale (R3, R4) | à noter après le commit | Ylang 2/1 refusé ; Vanille 2/4 accepté ; 30 nuits accepté et 31 refusé | Six cas ciblés passent. |
 
 ## Relectures croisées
 

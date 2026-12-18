@@ -19,7 +19,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R1 | Date impossible (2027-02-30) | Refus immédiat, sans autres erreurs | `tests/r1.php` |
+| 2 | R2 | Arrivée le jour du départ précédent | Acceptée, les périodes sont semi-ouvertes | `tests/r2.php` |
+| 3 | R3/R4 | Vanille, 2 adultes et 5 enfants | Refus, 5 places calculées pour une capacité de 4 | `tests/r3-r4.php` |
 
 ## Table de décision de l'annulation
 

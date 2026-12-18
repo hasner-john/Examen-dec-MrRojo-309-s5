@@ -18,7 +18,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12 10h46 | Préparation | Création initiale du squelette Flight avec Composer | `a564674` | Installation du paquet de départ | Le squelette fourni ensuite par le professeur devient la base du projet. |
-| 2 | 18/12 11h39 | 1 | Requête de disponibilité et gestion des fermetures (R2) | à compléter au commit suivant | Rasoa 14→16 occupé ; 10→14 accepté ; fermeture de Vanille testée | Sept cas de disponibilité passent sur SQLite en mémoire. |
+| 2 | 18/12 11h39 | 1 | Requête de disponibilité et gestion des fermetures (R2) | `c345473` | Rasoa 14→16 occupé ; 10→14 accepté ; fermeture de Vanille testée | Sept cas de disponibilité passent sur SQLite en mémoire. |
 | 3 | | | | | | |
 
 ## Relectures croisées
