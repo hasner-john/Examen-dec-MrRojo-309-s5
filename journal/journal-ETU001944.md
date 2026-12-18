@@ -42,7 +42,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|
 | 1 | `19f557f`, `a002059` | J’ai relu les dates strictes et le calcul des places. La date invalide s’arrête avant les autres règles, et deux enfants occupent une place. | Aucun changement nécessaire après les tests ciblés. |
 | 2 | `9861953`, `770b7d1` | R5/R7 parcourent bien les dates frontières et toutes les nuits ; les dates de départ ne sont pas comptées. | Tests de saison et séjour minimum rejoués, aucune correction nécessaire. |
-| 3 | | | |
+| 3 | `f99aff1` | J’ai relu R13/R14 : les seuils de pénalité doublent si la nuit d’arrivée est en haute saison, et l’annulation conserve la réservation en passant son statut à `ANNULEE`. | Les cas de seuil et de refus sont couverts ; aucune correction nécessaire. |
 
 ## Étiquettes de fin de niveau posées par moi
 
