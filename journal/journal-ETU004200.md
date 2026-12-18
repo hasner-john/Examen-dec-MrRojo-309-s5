@@ -31,7 +31,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `c345473`, `839778e` | Relecture de R9/R10 : seuls les séjours confirmés terminés comptent ; une seule remise est retenue et la durée gagne à égalité. | Aucun changement demandé. |
-| 2 | `e3332fd` | La remise de durée suit bien les bornes : 10 % dès 7 nuits et 15 % dès 14. | Aucun changement demandé après les six essais. |
+| 2 | `e3332fd`, `53b5607`, `b84e852`, `fa959e1`, `69c0a20`, `4c37af0` | Relecture R8–R12 et du devis complet : une remise retenue, taxe sur 7 nuits, acompte au seuil exact, résultats A–H conformes. | Les tests de tarification et les huit exemples repassent sans correction nécessaire. |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
