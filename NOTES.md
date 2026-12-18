@@ -32,6 +32,7 @@
 | 7 | R8 | 6, 7, 13 et 14 nuits | Aucune remise à 6, 10 % dès 7, puis 15 % dès 14 | `tests/r8.php` |
 | 8 | R9 | Un séjour confirmé terminé et un annulé | Seul le séjour confirmé compte pour la fidélité | `tests/r9.php` |
 | 9 | R11 | Deux adultes sur un séjour de 14 nuits | Taxe limitée à 7 nuits, soit 28 000 Ar | `tests/r11.php` |
+| 10 | R12 | Arrivée dans 4 jours ; puis exactement 7 jours | Net entier à 4 jours ; 30 % arrondi au millier à 7 jours | `tests/r12.php` |
 
 ## Table de décision de l'annulation
 

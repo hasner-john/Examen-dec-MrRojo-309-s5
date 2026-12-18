@@ -133,4 +133,18 @@ final class Tarification
         }
         return $adultes * min(7, $nombreNuits) * 2000;
     }
+
+    /** R12 : 30 % du net arrondi au millier supérieur, sauf arrivée proche. */
+    public static function acompte(int $net, string $arrivee, string $jour): int
+    {
+        if ($net < 0 || Dates::lire($arrivee) === null || Dates::lire($jour) === null) {
+            throw new InvalidArgumentException('Le net et les dates doivent être valides.');
+        }
+        if (Dates::ecartJours($jour, $arrivee) < 7) {
+            return $net;
+        }
+
+        $arrondiMillier = intdiv($net * 30 + 99999, 100000) * 1000;
+        return min($net, $arrondiMillier);
+    }
 }

@@ -24,7 +24,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 11h51 | 2 | Remise de durée (R8) | `e3332fd` | 7 et 14 nuits | Six durées vérifiées. |
 | 6 | 18/12 11h55 | 2 | Remise fidélité (R9) | `53b5607` | Rakoto 5 %, Faly 8 %, haute saison 0 % | Huit situations sont maintenant couvertes, dont annulé et futur. |
 | 7 | 18/12 11h57 | 2 | Choix et arrondi des remises (R10) | `b84e852` | Égalité durée/fidélité ; arrondi de 0,5 Ar | Cinq choix et trois montants vérifiés. |
-| 8 | 18/12 12h00 | 2 | Taxe sur les sept premières nuits (R11) | à compléter au prochain commit | 2 adultes sur 3, 7 et 14 nuits ; 3 adultes sur 5 nuits | Cinq montants vérifiés. |
+| 8 | 18/12 12h00 | 2 | Taxe sur les sept premières nuits (R11) | `fa959e1` | 2 adultes sur 3, 7 et 14 nuits ; 3 adultes sur 5 nuits | Cinq montants vérifiés. |
+| 9 | 18/12 12h03 | 2 | Acompte arrondi et arrivée proche (R12) | à compléter au prochain commit | Exemples A, B, D, D2, E, F, G, H ; seuil de 7 jours | Neuf acomptes vérifiés. |
 
 ## Relectures croisées
 
