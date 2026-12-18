@@ -79,6 +79,19 @@ if (!Disponibilite::estLibre($db, 1, '2027-01-10', '2027-01-14')) {
     fwrite(STDERR, "La réservation annulée bloque encore le bungalow.\n");
     exit(1);
 }
+$nouvelleReservation = \Bungalows\Reservation::reserver($db, [
+    'id_bungalow' => 1,
+    'nom_client' => 'Nouveau client',
+    'email' => 'nouveau@exemple.mg',
+    'arrivee' => '2027-01-10',
+    'depart' => '2027-01-14',
+    'adultes' => 2,
+    'enfants' => 0,
+], '2027-01-03');
+if ($nouvelleReservation['erreurs'] !== [] || $nouvelleReservation['id'] === null) {
+    fwrite(STDERR, "Le séjour libéré après annulation aurait dû pouvoir être réservé à nouveau.\n");
+    exit(1);
+}
 foreach ([[9999, '2026-12-27'], [3, '2027-01-14'], [3, '2027-01-15']] as [$id, $jour]) {
     $db = baseAvecReservationRakoto();
     if (Annulation::annuler($db, $id, $jour)['erreurs'] === []) {
@@ -86,4 +99,4 @@ foreach ([[9999, '2026-12-27'], [3, '2027-01-14'], [3, '2027-01-15']] as [$id, $
         exit(1);
     }
 }
-echo "R13/R14 : 12 paliers, 4 refus dont le doublon d'annulation, et disponibilité vérifiés.\n";
+echo "R13/R14 : 12 paliers, 4 refus, libération du bungalow et nouvelle réservation vérifiés.\n";

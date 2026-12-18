@@ -25,6 +25,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 11h49 | 2 | Durée minimale selon toutes les nuits (R7) | `770b7d1` | Noël, Nouvel An, première et dernière nuits de haute saison | Neuf périodes vérifiées ; le jour de départ est exclu. |
 | 6 | 18/12 12h38 | 3 | Relecture croisée de l’annulation et de la réservation sûre (R13–R15) | `f99aff1` | Seuils selon la saison d’arrivée, mise à jour logique, verrou `BEGIN IMMEDIATE` et refus d’une seconde réservation | Relecture faite par Rindra selon confirmation du binôme ; aucun changement de code signalé. |
 | 7 | 18/12 12h50 | 3 | Ajouter le refus d’une seconde annulation aux essais R13/R14 | `d91a32b` | Annulation de Rakoto deux fois de suite | La seconde tentative est refusée et la réservation annulée ne bloque plus les dates. |
+| 8 | 18/12 12h55 | 3 | Vérifier qu’un bungalow libéré après annulation peut être réservé à nouveau | hash à ajouter au prochain commit | Annuler Rakoto, puis soumettre les mêmes dates à un nouveau client | Le service accepte la nouvelle réservation après l’annulation. |
 
 ## Relectures croisées
 
