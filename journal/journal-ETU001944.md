@@ -26,7 +26,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 7 | 18/12 11h57 | 2 | Choix et arrondi des remises (R10) | `b84e852` | Égalité durée/fidélité ; arrondi de 0,5 Ar | Cinq choix et trois montants vérifiés. |
 | 8 | 18/12 12h00 | 2 | Taxe sur les sept premières nuits (R11) | `fa959e1` | 2 adultes sur 3, 7 et 14 nuits ; 3 adultes sur 5 nuits | Cinq montants vérifiés. |
 | 9 | 18/12 12h03 | 2 | Acompte arrondi et arrivée proche (R12) | `69c0a20` | Exemples A, B, D, D2, E, F, G, H ; seuil de 7 jours | Neuf acomptes vérifiés. |
-| 10 | 18/12 12h08 | 2 | Intégration du calcul complet du devis | à compléter au prochain commit | Exemples A à H et devis A via HTTP | Huit devis correspondent aux résultats attendus. |
+| 10 | 18/12 12h08 | 2 | Intégration du calcul complet du devis | `4c37af0` | Exemples A à H et devis A via HTTP | Huit devis correspondent aux résultats attendus. |
+| 11 | 18/12 12h24 | 3 | Règles et essais d’annulation (R13/R14) | `f99aff1` | `php tests/r13-r14.php` | Travail préparé avec l’aide d’un assistant IA et intégré dans le commit groupé `f99aff1`, sous mon compte. |
+| 12 | 18/12 12h24 | 3 | Enregistrement sûr d’une réservation (R15) | `f99aff1` | `php tests/reservation.php` | Le contrôle, le devis et l’insertion sont faits dans la transaction ; le même commit contient aussi les routes et la démonstration de concurrence. |
+| 13 | 18/12 12h24 | 3 | Routes de réservation et d’annulation, démonstration à deux connexions | `f99aff1` | `php concurrence.php`; tests de devis A–H | Le travail a été committé ensemble, pas dans trois commits séparés. Les tests du dépôt ont été relancés le 18/12 à 12h38. |
 
 ## Relectures croisées
 
