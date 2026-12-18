@@ -21,6 +21,7 @@
 - `Tarification` calcule les saisons, prix par nuit, remises, taxe, acompte et devis complet.
 - `Reservation` reprend les contrôles et insère la réservation sous `BEGIN IMMEDIATE`, dans la même transaction.
 - `Annulation` applique le palier selon la date d'arrivée, met à jour le statut et conserve les montants d'annulation.
+- `ProchaineDisponibilite` parcourt les dates d'arrivée possibles et réutilise le contrôle SQL des conflits sur un horizon d'un an.
 
 ## Cas limites repérés (au moins 5)
 
@@ -38,6 +39,7 @@
 | 10 | R12 | Arrivée dans 4 jours ; puis exactement 7 jours | Net entier à 4 jours ; 30 % arrondi au millier à 7 jours | `tests/r12.php` |
 | 11 | R13/R14 | Arrivée le 15 juillet, annulation 13 jours avant | Pénalité de 70 % : l'arrivée est en haute saison et le seuil de 4 jours est doublé | `tests/r13-r14.php` |
 | 12 | R15 | Deux connexions vérifient simultanément le même bungalow | La seconde est bloquée par le verrou, puis voit le séjour confirmé | `concurrence.php` |
+| 13 | Bonus A | Recherche de deux nuits à Ylang pendant les séjours de janvier | La première arrivée libre est le 16 janvier, le jour du départ de Rasoa | `tests/prochaine-disponibilite.php` |
 
 ## Table de décision de l'annulation
 

@@ -24,6 +24,7 @@ function page(array $extra = []): void
         'jour' => jourDuFormulaire(),
         'saisie' => [],
         'resultat' => null,
+        'rechercheLibre' => null,
         'message' => null,
     ]);
 }
@@ -117,6 +118,17 @@ Flight::route('POST /annuler/@id', function (string $id): void {
             'reservable' => false,
         ],
     ]);
+});
+
+Flight::route('POST /recherche-libre', function (): void {
+    $d = Flight::request()->data;
+    $recherche = \Bungalows\ProchaineDisponibilite::chercher(
+        Base::ouvrir(),
+        (int) $d->id_bungalow,
+        (string) $d->debut,
+        (int) $d->nuits
+    );
+    page(['rechercheLibre' => $recherche]);
 });
 
 Flight::start();
