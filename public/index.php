@@ -59,6 +59,64 @@ Flight::route('POST /devis', function (): void {
     page(['saisie' => $saisie, 'jour' => $jour, 'resultat' => $resultat]);
 });
 
-// Les routes /reserver et /annuler/@id seront ajoutées au niveau 3.
+Flight::route('POST /reserver', function (): void {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $reservation = \Bungalows\Reservation::reserver(Base::ouvrir(), $saisie, $jour);
+    if ($reservation['erreurs'] !== []) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => [
+                'erreurs' => $reservation['erreurs'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false,
+            ],
+        ]);
+        return;
+    }
+
+    $devis = $reservation['devis'];
+    $devis['reservable'] = false;
+    page([
+        'saisie' => $saisie,
+        'jour' => $jour,
+        'resultat' => $devis,
+        'message' => ['type' => 'ok', 'texte' => 'Réservation n°' . $reservation['id'] . ' enregistrée.'],
+    ]);
+});
+
+Flight::route('POST /annuler/@id', function (string $id): void {
+    $jour = jourDuFormulaire();
+    $resultat = \Bungalows\Annulation::annuler(Base::ouvrir(), (int) $id, $jour);
+    if ($resultat['erreurs'] !== []) {
+        page([
+            'jour' => $jour,
+            'resultat' => [
+                'erreurs' => $resultat['erreurs'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false,
+            ],
+        ]);
+        return;
+    }
+
+    page([
+        'jour' => $jour,
+        'message' => ['type' => 'ok', 'texte' => 'Réservation annulée.'],
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => [
+                ['Pénalité (' . $resultat['pourcentage'] . ' %)', $resultat['penalite']],
+                ['Remboursement', $resultat['remboursement']],
+                ['Reste dû', $resultat['reste_du']],
+            ],
+            'detail' => [],
+            'reservable' => false,
+        ],
+    ]);
+});
 
 Flight::start();
