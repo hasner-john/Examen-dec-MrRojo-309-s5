@@ -18,7 +18,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12 11h28 | Préparation | Mise à la racine du projet fourni et création des journaux par ETU | à compléter au prochain commit | Installation Composer terminée ; organisation des chemins vérifiée | Le modèle du professeur est conservé et les exemples restent dans `sujet/exemples-journaux`. |
-| 2 | | | | | | |
+| 2 | 18/12 11h37 | 1 | Contrôle des dates (R1) | à noter après le commit | 10→13 février 2027 accepté ; 30 février, date passée et départ égal refusés | Le test CLI passe sur quatre cas. |
 | 3 | | | | | | |
 
 ## Relectures croisées
