@@ -31,6 +31,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 12 | 18/12 12h24 | 3 | Enregistrement sûr d’une réservation (R15) | `f99aff1` | `php tests/reservation.php` | Le contrôle, le devis et l’insertion sont faits dans la transaction ; le même commit contient aussi les routes et la démonstration de concurrence. |
 | 13 | 18/12 12h24 | 3 | Routes de réservation et d’annulation, démonstration à deux connexions | `f99aff1` | `php concurrence.php`; tests de devis A–H | Le travail a été committé ensemble, pas dans trois commits séparés. Les tests du dépôt ont été relancés le 18/12 à 12h38. |
 | 14 | 18/12 13h01 | Bonus | Ajouter un déclencheur SQLite contre les chevauchements | `c59afe6` | Deux insertions directes avec une nuit commune ; arrivée le jour du départ | L’insertion conflictuelle est bloquée avec `CHEVAUCHEMENT`, les périodes adjacentes passent. |
+| 15 | 18/12 13h09 | Interface | Afficher le nombre de nuits sans unité monétaire | hash à ajouter au prochain commit | Devis Vanille du 4 au 7 février | Le formulaire renvoie HTTP 200 et affiche `3` nuits, sans « Ar ». |
 
 ## Relectures croisées
 
