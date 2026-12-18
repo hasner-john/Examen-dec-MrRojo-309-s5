@@ -31,6 +31,7 @@
 | 6 | R7 | Séjour du 14 au 16 juillet | Refus : 2 nuits, minimum 3 car la nuit du 15 est haute saison | `tests/r7.php` |
 | 7 | R8 | 6, 7, 13 et 14 nuits | Aucune remise à 6, 10 % dès 7, puis 15 % dès 14 | `tests/r8.php` |
 | 8 | R9 | Un séjour confirmé terminé et un annulé | Seul le séjour confirmé compte pour la fidélité | `tests/r9.php` |
+| 9 | R11 | Deux adultes sur un séjour de 14 nuits | Taxe limitée à 7 nuits, soit 28 000 Ar | `tests/r11.php` |
 
 ## Table de décision de l'annulation
 
@@ -43,6 +44,7 @@
 1. Deux périodes se chevauchent si `arrivee1 < depart2` et `arrivee2 < depart1`. Le jour du départ n’étant pas une nuit, une arrivée ce jour-là ne bloque pas le nouveau séjour.
 2. Une famille part le matin et les nouveaux clients arrivent le même jour après le ménage : cela permet de louer la nuit suivante sans intervalle artificiel.
 3. « Non cumulable » signifie que plusieurs remises sont possibles mais qu’une seule est choisie (la plus forte). « Non applicable » signifie qu’une règle ne donne aucune remise : en haute saison, R9 interdit la fidélité avant même la comparaison de R10.
+4. La taxe porte sur les sept premières nuits : `2 adultes × 2 000 Ar × 7 = 28 000 Ar`. Elle ne dépend pas du nombre total de nuits au-delà de sept.
 
 ## Bogue le plus instructif
 

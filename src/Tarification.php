@@ -124,4 +124,13 @@ final class Tarification
         }
         return intdiv($sousTotal * $pourcentage + 50, 100);
     }
+
+    /** R11 : taxe non remisée, sur les sept premières nuits seulement. */
+    public static function taxeSejour(int $adultes, int $nombreNuits): int
+    {
+        if ($adultes < 0 || $nombreNuits < 0) {
+            throw new InvalidArgumentException('Le nombre d’adultes et de nuits doit être positif.');
+        }
+        return $adultes * min(7, $nombreNuits) * 2000;
+    }
 }
