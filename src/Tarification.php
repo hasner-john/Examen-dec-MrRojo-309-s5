@@ -147,4 +147,55 @@ final class Tarification
         $arrondiMillier = intdiv($net * 30 + 99999, 100000) * 1000;
         return min($net, $arrondiMillier);
     }
+
+    /** @return array{nuits:int,sous_total:int,remise_type:string,remise_pourcentage:int,remise:int,net:int,taxe:int,total:int,acompte:int,lignes:array,detail:array,reservable:bool} */
+    public static function calculerDevis(PDO $db, array $demande, string $jour, int $prixBase): array
+    {
+        $nuits = Dates::nuits((string) $demande['arrivee'], (string) $demande['depart']);
+        $detail = [];
+        $sousTotal = 0;
+        foreach ($nuits as $nuit) {
+            $prix = self::prixNuit($prixBase, $nuit);
+            $detail[] = [$nuit, $prix];
+            $sousTotal += $prix;
+        }
+
+        $remiseDuree = self::remiseLongueDuree(count($nuits));
+        $remiseFidelite = self::remiseFidelite(
+            $db,
+            (string) ($demande['email'] ?? ''),
+            (string) $demande['arrivee'],
+            (string) $demande['depart'],
+            $jour
+        );
+        $choix = self::choisirRemise($remiseDuree, $remiseFidelite);
+        $remise = self::montantRemise($sousTotal, $choix['pourcentage']);
+        $net = $sousTotal - $remise;
+        $taxe = self::taxeSejour((int) ($demande['adultes'] ?? 0), count($nuits));
+        $total = $net + $taxe;
+        $acompte = self::acompte($net, (string) $demande['arrivee'], $jour);
+
+        return [
+            'nuits' => count($nuits),
+            'sous_total' => $sousTotal,
+            'remise_type' => $choix['type'],
+            'remise_pourcentage' => $choix['pourcentage'],
+            'remise' => $remise,
+            'net' => $net,
+            'taxe' => $taxe,
+            'total' => $total,
+            'acompte' => $acompte,
+            'lignes' => [
+                ['Nombre de nuits', count($nuits)],
+                ['Sous-total', $sousTotal],
+                ['Remise (' . $choix['type'] . ' — ' . $choix['pourcentage'] . ' %)', $remise],
+                ['Net après remise', $net],
+                ['Taxe de séjour (à payer sur place)', $taxe],
+                ['Total', $total],
+                ['Acompte à verser', $acompte],
+            ],
+            'detail' => $detail,
+            'reservable' => true,
+        ];
+    }
 }

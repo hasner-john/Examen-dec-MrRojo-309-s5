@@ -17,7 +17,8 @@
 - `Dates` lit et manipule les dates ISO et énumère les nuits.
 - `Validation` vérifie les dates, la capacité, les adultes et la durée.
 - `Disponibilite` compte en une requête SQL les réservations confirmées et les fermetures en conflit.
-- `EvaluationDemande` orchestre les règles du niveau 1 avant de transmettre le résultat à la vue.
+- `EvaluationDemande` orchestre les règles de validité, capacité, durée minimale et disponibilité avant de transmettre le devis à la vue.
+- `Tarification` calcule les saisons, prix par nuit, remises, taxe, acompte et devis complet.
 
 ## Cas limites repérés (au moins 5)
 

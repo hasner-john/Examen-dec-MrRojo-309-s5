@@ -16,14 +16,14 @@ final class EvaluationDemande
             return self::resultat($erreurs);
         }
 
-        $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+        $requete = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = :id');
         $requete->execute([':id' => (int) ($demande['id_bungalow'] ?? 0)]);
-        $capacite = $requete->fetchColumn();
-        if ($capacite === false) {
+        $bungalow = $requete->fetch();
+        if ($bungalow === false) {
             return self::resultat(['Le bungalow demandé n’existe pas.']);
         }
 
-        $erreurs = Validation::capaciteEtDuree($demande, (int) $capacite);
+        $erreurs = Validation::capaciteEtDuree($demande, (int) $bungalow['capacite']);
         if ($erreurs !== []) {
             return self::resultat($erreurs);
         }
@@ -46,12 +46,7 @@ final class EvaluationDemande
             return self::resultat($erreurs);
         }
 
-        return [
-            'erreurs' => [],
-            'lignes' => [['Résultat', 'Demande acceptable']],
-            'detail' => [],
-            'reservable' => false,
-        ];
+        return ['erreurs' => [], ...Tarification::calculerDevis($db, $demande, $jour, (int) $bungalow['prix_base'])];
     }
 
     /** @param list<string> $erreurs

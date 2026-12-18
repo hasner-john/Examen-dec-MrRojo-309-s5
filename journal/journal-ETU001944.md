@@ -25,7 +25,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12 11h55 | 2 | Remise fidélité (R9) | `53b5607` | Rakoto 5 %, Faly 8 %, haute saison 0 % | Huit situations sont maintenant couvertes, dont annulé et futur. |
 | 7 | 18/12 11h57 | 2 | Choix et arrondi des remises (R10) | `b84e852` | Égalité durée/fidélité ; arrondi de 0,5 Ar | Cinq choix et trois montants vérifiés. |
 | 8 | 18/12 12h00 | 2 | Taxe sur les sept premières nuits (R11) | `fa959e1` | 2 adultes sur 3, 7 et 14 nuits ; 3 adultes sur 5 nuits | Cinq montants vérifiés. |
-| 9 | 18/12 12h03 | 2 | Acompte arrondi et arrivée proche (R12) | à compléter au prochain commit | Exemples A, B, D, D2, E, F, G, H ; seuil de 7 jours | Neuf acomptes vérifiés. |
+| 9 | 18/12 12h03 | 2 | Acompte arrondi et arrivée proche (R12) | `69c0a20` | Exemples A, B, D, D2, E, F, G, H ; seuil de 7 jours | Neuf acomptes vérifiés. |
+| 10 | 18/12 12h08 | 2 | Intégration du calcul complet du devis | à compléter au prochain commit | Exemples A à H et devis A via HTTP | Huit devis correspondent aux résultats attendus. |
 
 ## Relectures croisées
 
@@ -34,7 +35,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `19f557f`, `a002059` | J’ai relu les dates strictes et le calcul des places. La date invalide s’arrête avant les autres règles, et deux enfants occupent une place. | Aucun changement nécessaire après les tests ciblés. |
-| 2 | | | |
+| 2 | `9861953`, `770b7d1` | R5/R7 parcourent bien les dates frontières et toutes les nuits ; les dates de départ ne sont pas comptées. | Tests de saison et séjour minimum rejoués, aucune correction nécessaire. |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
