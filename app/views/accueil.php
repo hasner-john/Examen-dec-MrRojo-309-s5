@@ -8,23 +8,52 @@ $s = $saisie;
 <meta charset="utf-8">
 <title>Bungalows de Nosy Be</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0; color: #1c2230; background: #f6f7fb; }
-  header { background: #222E76; color: #fff; padding: 14px 24px; }
-  header span { color: #76B729; }
-  main { max-width: 980px; margin: 0 auto; padding: 20px; display: grid; gap: 20px; }
-  section { background: #fff; border-radius: 8px; padding: 18px; box-shadow: 0 1px 3px #0002; }
-  h2 { margin: 0 0 12px; color: #222E76; font-size: 18px; }
-  form.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  label { display: grid; gap: 4px; font-size: 13px; }
-  input, select, button { padding: 7px; font: inherit; }
-  button { background: #222E76; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
-  button.vert { background: #76B729; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { border-bottom: 1px solid #e3e6ee; padding: 6px 8px; text-align: left; }
-  td.n, th.n { text-align: right; }
-  .ok { color: #2d6a00; } .erreur { color: #b00020; }
+  :root { color-scheme: light; --bleu: #222e76; --vert: #76b729; --texte: #1c2230; --bord: #e3e7ef; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--texte); background: #f3f5fa; font-family: system-ui, sans-serif; line-height: 1.5; }
+  header { display: flex; align-items: baseline; gap: 8px; background: var(--bleu); color: #fff; padding: 16px max(20px, calc((100% - 980px) / 2)); box-shadow: 0 2px 8px #18204d33; }
+  header strong { letter-spacing: .02em; }
+  header span { color: #bce77e; font-size: .94rem; }
+  main { max-width: 1020px; margin: 0 auto; padding: 26px 20px 40px; display: grid; gap: 18px; }
+  section { min-width: 0; background: #fff; border: 1px solid #e8ebf2; border-radius: 12px; padding: 20px; box-shadow: 0 4px 14px #20294a0d; }
+  section.ok { border-color: #cce5b5; background: #fbfff7; }
+  section.erreur { border-color: #f0c9ce; background: #fffafa; }
+  h2 { margin: 0 0 16px; padding-bottom: 9px; color: var(--bleu); border-bottom: 1px solid var(--bord); font-size: 1.08rem; }
+  form.grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; }
+  label { display: grid; gap: 6px; color: #41495a; font-size: .84rem; font-weight: 600; }
+  input, select, button { min-width: 0; padding: 9px 11px; font: inherit; border-radius: 7px; }
+  input, select { width: 100%; color: var(--texte); background: #fff; border: 1px solid #ccd2df; transition: border-color .15s, box-shadow .15s; }
+  input:focus, select:focus { outline: 0; border-color: #5364c4; box-shadow: 0 0 0 3px #5364c426; }
+  button { background: var(--bleu); color: #fff; border: 0; font-weight: 650; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; }
+  button:hover { background: #303e91; box-shadow: 0 3px 8px #222e7633; transform: translateY(-1px); }
+  button:focus-visible { outline: 3px solid #a8c7ff; outline-offset: 2px; }
+  button.vert { background: #5c951b; }
+  button.vert:hover { background: #4c7e15; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .9rem; }
+  th, td { border-bottom: 1px solid var(--bord); padding: 9px 10px; text-align: left; }
+  th { color: #38416a; background: #f7f8fc; font-size: .82rem; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover, table tr:hover { background: #f8f9fd; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  .ok { color: #2d6a00; } .erreur { color: #a51f32; }
   .annulee { color: #888; text-decoration: line-through; }
-  details summary { cursor: pointer; }
+  details { margin-top: 14px; }
+  details summary { width: fit-content; color: var(--bleu); cursor: pointer; font-weight: 600; }
+  details summary:hover { text-decoration: underline; }
+  small { color: #626a79; }
+  @media (max-width: 700px) {
+    header { display: block; padding: 14px 18px; }
+    header span { display: block; }
+    main { padding: 16px 12px 28px; gap: 14px; }
+    section { padding: 16px; border-radius: 10px; }
+    form.grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    section:last-child { overflow-x: auto; }
+  }
+  @media (max-width: 460px) {
+    form.grille { grid-template-columns: 1fr; }
+    section { padding: 14px; }
+    th, td { padding: 8px; }
+  }
 </style>
 </head>
 <body>
