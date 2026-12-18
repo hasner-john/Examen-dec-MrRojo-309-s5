@@ -25,6 +25,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 11h51 | 2 | Remise de longue durée (R8) | `e3332fd` | Seuils de 7 et 14 nuits | Six durées vérifiées. |
 | 6 | 18/12 11h55 | 2 | Remise fidélité et séjours terminés (R9) | à noter après commit | Rakoto 5 %, Faly 8 %, inconnu 0 %, haute saison 0 % | Six situations vérifiées sur SQLite en mémoire. |
 
+| 5 | 18/12 11h51 | 2 | Remise de longue durée (R8) | `e3332fd` | Seuils de 7 et 14 nuits | Six durées vérifiées. |
+| 6 | 18/12 11h55 | 2 | Remise fidélité (R9) | `53b5607` | Historique normalisé, séjours confirmés terminés, haute saison exclue | Huit situations ont été vérifiées après les cas annulé et futur. |
+| 7 | 18/12 11h57 | 2 | Choix et arrondi des remises (R10) | à noter après commit | Fidélité supérieure, égalité et arrondi de 0,5 Ar | Cinq choix et trois montants vérifiés. |
+
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.

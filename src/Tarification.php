@@ -103,4 +103,25 @@ final class Tarification
         }
         return $sejoursTermines >= 2 ? 5 : 0;
     }
+
+    /** R10 : choisit une seule remise ; la durée gagne en cas d'égalité. */
+    public static function choisirRemise(int $remiseDuree, int $remiseFidelite): array
+    {
+        if ($remiseFidelite > $remiseDuree) {
+            return ['type' => 'fidélité', 'pourcentage' => $remiseFidelite];
+        }
+        if ($remiseDuree > 0) {
+            return ['type' => 'longue durée', 'pourcentage' => $remiseDuree];
+        }
+        return ['type' => 'aucune', 'pourcentage' => 0];
+    }
+
+    /** Arrondit la remise au plus proche ariary, avec les demis vers le haut. */
+    public static function montantRemise(int $sousTotal, int $pourcentage): int
+    {
+        if ($sousTotal < 0 || $pourcentage < 0 || $pourcentage > 100) {
+            throw new InvalidArgumentException('Le sous-total et la remise doivent être valides.');
+        }
+        return intdiv($sousTotal * $pourcentage + 50, 100);
+    }
 }
