@@ -19,7 +19,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 1 | 18/12 10h46 | Préparation | Création initiale du squelette Flight avec Composer | `a564674` | Installation du paquet de départ | Le squelette fourni ensuite par le professeur devient la base du projet. |
 | 2 | 18/12 11h39 | 1 | Requête de disponibilité et gestion des fermetures (R2) | `c345473` | Rasoa 14→16 occupé ; 10→14 accepté ; fermeture de Vanille testée | Sept cas de disponibilité passent sur SQLite en mémoire. |
-| 3 | 18/12 11h47 | 1 | Route `POST /devis` et refus du niveau 1 | à compléter au commit suivant | Jeux de capacité, chevauchement, fermeture, date invalide et bungalow absent | Huit scénarios passent avec une base SQLite en mémoire. |
+| 3 | 18/12 11h47 | 1 | Route `POST /devis` et refus du niveau 1 | `839778e` | Jeux de capacité, chevauchement, fermeture, date invalide et bungalow absent | Huit scénarios passent avec une base SQLite en mémoire. |
 
 ## Relectures croisées
 
@@ -27,7 +27,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | `19f557f`, `a002059` | J’ai relu les dates strictes et le calcul des places. La date invalide s’arrête avant les autres règles, et deux enfants occupent une place. | Aucun changement nécessaire après les tests ciblés. |
 | 2 | | | |
 | 3 | | | |
 

@@ -13,7 +13,11 @@
 
 ## Architecture choisie
 
-Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+- `Base` ouvre la base SQLite ou une base mémoire pour les essais.
+- `Dates` lit et manipule les dates ISO et énumère les nuits.
+- `Validation` vérifie les dates, la capacité, les adultes et la durée.
+- `Disponibilite` compte en une requête SQL les réservations confirmées et les fermetures en conflit.
+- `EvaluationDemande` orchestre les règles du niveau 1 avant de transmettre le résultat à la vue.
 
 ## Cas limites repérés (au moins 5)
 
