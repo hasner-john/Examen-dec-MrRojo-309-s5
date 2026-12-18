@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use InvalidArgumentException;
+
 /** Règles de prix par nuit. Les montants restent des entiers en ariary. */
 final class Tarification
 {
@@ -20,5 +22,20 @@ final class Tarification
             return 120;
         }
         return 100;
+    }
+
+    /** R6 : calcule un prix nuit avec les deux coefficients et un arrondi entier. */
+    public static function prixNuit(int $prixBase, string $nuit): int
+    {
+        $date = Dates::lire($nuit);
+        if ($date === null || $prixBase < 0) {
+            throw new InvalidArgumentException('La nuit et le prix de base doivent être valides.');
+        }
+
+        $jourSemaine = (int) $date->format('N');
+        $coefficientWeekend = in_array($jourSemaine, [5, 6], true) ? 120 : 100;
+        $numerateur = $prixBase * self::coefficientSaison($nuit) * $coefficientWeekend;
+
+        return intdiv($numerateur + 5000, 10000);
     }
 }
