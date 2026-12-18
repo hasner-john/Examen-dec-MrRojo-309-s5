@@ -42,6 +42,7 @@
 
 1. Deux périodes se chevauchent si `arrivee1 < depart2` et `arrivee2 < depart1`. Le jour du départ n’étant pas une nuit, une arrivée ce jour-là ne bloque pas le nouveau séjour.
 2. Une famille part le matin et les nouveaux clients arrivent le même jour après le ménage : cela permet de louer la nuit suivante sans intervalle artificiel.
+3. « Non cumulable » signifie que plusieurs remises sont possibles mais qu’une seule est choisie (la plus forte). « Non applicable » signifie qu’une règle ne donne aucune remise : en haute saison, R9 interdit la fidélité avant même la comparaison de R10.
 
 ## Bogue le plus instructif
 

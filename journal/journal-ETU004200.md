@@ -30,7 +30,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `c345473`, `839778e` | Relecture de la disponibilité et de la route : les départs et arrivées le même jour restent compatibles. | Aucun changement demandé. |
+| 1 | `c345473`, `839778e` | Relecture de R9/R10 : seuls les séjours confirmés terminés comptent ; une seule remise est retenue et la durée gagne à égalité. | Aucun changement demandé. |
 | 2 | `e3332fd` | La remise de durée suit bien les bornes : 10 % dès 7 nuits et 15 % dès 14. | Aucun changement demandé après les six essais. |
 | 3 | | | |
 
