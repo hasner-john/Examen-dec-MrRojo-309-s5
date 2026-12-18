@@ -21,7 +21,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 11h37 | 1 | Contrôle des dates (R1) | `03e7a57` | 10→13 février 2027 accepté ; 30 février, date passée et départ égal refusés | Le test CLI passe sur quatre cas. |
 | 3 | 18/12 11h40 | 1 | Capacité, adulte et durée maximale (R3, R4) | `16c2c32` | Ylang 2/1 refusé ; Vanille 2/4 accepté ; 30 nuits accepté et 31 refusé | Six cas ciblés passent. |
 | 4 | 18/12 11h46 | 2 | Coefficients de saison (R5) | `a4ae2c6` | 12 dates frontières, du 5 janvier au 15 décembre | Les limites incluses sont testées séparément. |
-
 | 5 | 18/12 11h49 | 2 | Durée minimale selon toutes les nuits (R7) | `74b942b` | Noël, Nouvel An, première et dernière nuits de haute saison | Neuf périodes vérifiées ; le jour de départ est exclu. |
 | 6 | 18/12 12h38 | 3 | Relecture croisée de l’annulation et de la réservation sûre (R13–R15) | `ef46a5c` | Seuils selon la saison d’arrivée, mise à jour logique, verrou `BEGIN IMMEDIATE` et refus d’une seconde réservation | Relecture faite par Rindra selon confirmation du binôme ; aucun changement de code signalé. |
 | 7 | 18/12 12h50 | 3 | Ajouter le refus d’une seconde annulation aux essais R13/R14 | `f211f31` | Annulation de Rakoto deux fois de suite | La seconde tentative est refusée et la réservation annulée ne bloque plus les dates. |
