@@ -29,6 +29,7 @@
 | 4 | R2 | Ylang 10→14 janvier, puis arrivée le 14 | Acceptée : les nuits ne se chevauchent pas | `tests/r2.php` et POST HTTP |
 | 5 | R1 | 30 février avec 0 adulte | Seule l’erreur de date s’affiche | `tests/niveau1.php` et POST HTTP |
 | 6 | R7 | Séjour du 14 au 16 juillet | Refus : 2 nuits, minimum 3 car la nuit du 15 est haute saison | `tests/r7.php` |
+| 7 | R8 | 6, 7, 13 et 14 nuits | Aucune remise à 6, 10 % dès 7, puis 15 % dès 14 | `tests/r8.php` |
 
 ## Table de décision de l'annulation
 

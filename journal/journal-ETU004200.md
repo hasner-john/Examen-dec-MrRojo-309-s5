@@ -22,6 +22,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12 11h40 | 1 | Capacité, adulte et durée maximale (R3, R4) | `a002059` | Ylang 2/1 refusé ; Vanille 2/4 accepté ; 30 nuits accepté et 31 refusé | Six cas ciblés passent. |
 | 4 | 18/12 11h46 | 2 | Coefficients de saison (R5) | `9861953` | 12 dates frontières, du 5 janvier au 15 décembre | Les limites incluses sont testées séparément. |
 
+| 5 | 18/12 11h49 | 2 | Durée minimale selon toutes les nuits (R7) | `770b7d1` | Noël, Nouvel An, première et dernière nuits de haute saison | Neuf périodes vérifiées ; le jour de départ est exclu. |
+
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
@@ -29,7 +31,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `c345473`, `839778e` | Relecture de la disponibilité et de la route : les départs et arrivées le même jour restent compatibles. | Aucun changement demandé. |
-| 2 | | | |
+| 2 | `e3332fd` | La remise de durée suit bien les bornes : 10 % dès 7 nuits et 15 % dès 14. | Aucun changement demandé après les six essais. |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
