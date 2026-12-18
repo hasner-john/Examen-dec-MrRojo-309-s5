@@ -22,6 +22,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 1 | R1 | Date impossible (2027-02-30) | Refus immédiat, sans autres erreurs | `tests/r1.php` |
 | 2 | R2 | Arrivée le jour du départ précédent | Acceptée, les périodes sont semi-ouvertes | `tests/r2.php` |
 | 3 | R3/R4 | Vanille, 2 adultes et 5 enfants | Refus, 5 places calculées pour une capacité de 4 | `tests/r3-r4.php` |
+| 4 | R2 | Ylang 10→14 janvier, puis arrivée le 14 | Acceptée : les nuits ne se chevauchent pas | `tests/r2.php` et POST HTTP |
+| 5 | R1 | 30 février avec 0 adulte | Seule l’erreur de date s’affiche | `tests/niveau1.php` et POST HTTP |
 
 ## Table de décision de l'annulation
 
@@ -31,8 +33,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
-2. 
+1. Deux périodes se chevauchent si `arrivee1 < depart2` et `arrivee2 < depart1`. Le jour du départ n’étant pas une nuit, une arrivée ce jour-là ne bloque pas le nouveau séjour.
+2. Une famille part le matin et les nouveaux clients arrivent le même jour après le ménage : cela permet de louer la nuit suivante sans intervalle artificiel.
 
 ## Bogue le plus instructif
 
