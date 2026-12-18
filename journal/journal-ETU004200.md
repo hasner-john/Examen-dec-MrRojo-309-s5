@@ -1,6 +1,6 @@
 # Journal de bord individuel
 
-**Nom et prénom :** Randirambololona Rindra Mananjara
+**Nom et prénom :** Randriambololona Rindra Mananjara
 **Numéro étudiant :** ETU004200
 **Binôme avec :** Andrianony Hasinera John (ETU001944)
 

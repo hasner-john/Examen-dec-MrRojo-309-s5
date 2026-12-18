@@ -2,7 +2,7 @@
 
 **Nom et prénom :** Andrianony Hasinera John
 **Numéro étudiant :** ETU001944
-**Binôme avec :** Randirambololona Rindra Mananjara (ETU004200)
+**Binôme avec :** Randriambololona Rindra Mananjara (ETU004200)
 
 ## Mode d'emploi
 
